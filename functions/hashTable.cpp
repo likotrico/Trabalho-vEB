@@ -4,23 +4,23 @@
 
 using namespace std;
 
+class VEB;
+
 class HashTable{
     
     private:
         int size = 1;
         int num_elements = 0;
-        std::vector<int> vector_elements; //MUDAR PAR UM VETOR DE VAN EMDEBOAS
+        vector<VEB*> vector_elements; 
     
     public:
-        //construtorclusters
-        HashTable() : vector_elements(1, -1){}
-
+        HashTable() : vector_elements(1, NULL){}
         int get_size();                 //OK
         int get_num_elements();         //OK
-        int get_vector_elements(int);   //NÃO TESTADO
-        void insert(int);               //OK
-        void tableDoubling();           //OK
-        void remove(int);
+        //int get_vector_elements(int);   //NÃO TESTADO
+        //void insert(int);               //OK
+        //void tableDoubling();           //OK
+        //void remove(int);
   
 };
 
@@ -32,12 +32,12 @@ int HashTable::get_num_elements(){
     return num_elements;
 }
 
-int HashTable::get_vector_elements(int num){
+/*int HashTable::get_vector_elements(int num){
     if(num <= size-1) return vector_elements[num];
     return -1;
-}
+}*/
 
-void HashTable::tableDoubling(){
+/*void HashTable::tableDoubling(){
     std::vector<int> newVector(2*size, -1);
     int hash_num, j;
     for(int i = 0; i < size; i++){
@@ -60,9 +60,9 @@ void HashTable::tableDoubling(){
     }
     size = size*2;
     vector_elements = std::move(newVector);
-}
+}*/
 
-void HashTable::insert(int x){
+/*void HashTable::insert(int x){
     int hash_num = lt.hash(x, size);
 
     if(vector_elements[hash_num] == -1){
@@ -87,10 +87,10 @@ void HashTable::insert(int x){
         this->tableDoubling();
     }
     //verificar se passou dos 75% para table doubling
-}
+}*/
 
-void HashTable::remove(int x){
+/*void HashTable::remove(int x){
     int hash_num = lt.hash(x, size);
 
     //if(vector_elements[hash_num] == x)
-}
+}*/
