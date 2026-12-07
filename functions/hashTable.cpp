@@ -1,28 +1,15 @@
 #include <iostream>
 #include <vector>
 #include "./LookupTables.cpp"
+#include "../headers/vEB.h"
+#include "../headers/hashTable.h"
+
 
 using namespace std;
 
-class VEB;
-
-class HashTable{
-    
-    private:
-        int size = 1;
-        int num_elements = 0;
-        vector<VEB*> vector_elements; 
-    
-    public:
-        HashTable() : vector_elements(1, NULL){}
-        int get_size();                 //OK
-        int get_num_elements();         //OK
-        //int get_vector_elements(int);   //NÃO TESTADO
-        //void insert(int);               //OK
-        //void tableDoubling();           //OK
-        //void remove(int);
-  
-};
+/*HashTable::HashTable(int u){
+    veb_size = u;
+}*/
 
 int HashTable::get_size(){
     return size;
@@ -62,32 +49,53 @@ int HashTable::get_num_elements(){
     vector_elements = std::move(newVector);
 }*/
 
-/*void HashTable::insert(int x){
-    int hash_num = lt.hash(x, size);
+int HashTable::get_veb_size(){
+    return veb_size;
+}
 
-    if(vector_elements[hash_num] == -1){
-        vector_elements[hash_num] = x;
-        num_elements++;
-    }
-    else{
-        int i = hash_num + 1;
-        if(i >= size) i = 0;
-        while(i != hash_num){
-            if(vector_elements[i] == -1){
-                vector_elements[i] = x;
-                num_elements++;
-                break;
+void HashTable::insert(int x){
+    int c, i, w;
+    w = log10(veb_size)/log10(2);
+    c = x >> w/2;
+    i = x & ((1 << w/2)-1);
+    int hash_num = lt.hash(c, size);
+
+    if(vector_elements[hash_num] != NULL){
+        if(vector_elements[hash_num]->get_c_value() == c){
+            //FUNÇÃO CHAMAR INSERIR NO VEB do i;
+        }
+        else{
+            int j = hash_num + 1;
+            while(j != hash_num){
+                if(vector_elements[j] == NULL){
+                    VEB *new_veb = new VEB(sqrt(veb_size), c);
+                    vector_elements[j] = new_veb;
+                    //INSERIR o i em vector_elements[j];
+                    break;
+                }
+                if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
+                    //INSERIR o i em vector_elements[j];
+                    break;
+                }
+                j++;
+                if(j >= size) j = 0;
             }
-            i++;
-            if(i >= size) i = 0;
         }
     }
+    else{
+        VEB *new_veb = new VEB(sqrt(veb_size), c);
+        vector_elements[hash_num] = new_veb;
+        //inserir i no new_veb
 
-    if(num_elements >= 0.75*size){
-        this->tableDoubling();
     }
+
+    num_elements++;
+
+    /*if(num_elements >= 0.75*size){
+        this->tableDoubling();
+    }*/
     //verificar se passou dos 75% para table doubling
-}*/
+}
 
 /*void HashTable::remove(int x){
     int hash_num = lt.hash(x, size);

@@ -1,17 +1,26 @@
-class Element{
-    private:
-        int value;
-        int count;
-    public:
-        Element(int, int);
-        int get_value();
-        int get_count();
-        void set_value();
-        void increment();
-        int decrement(); 
-};
+#include "../headers/Element.h"
 
 Element::Element(int v, int c){
     value = v;
     count = c;
+}
+
+int Element::get_value(){
+    return value;
+}
+
+int Element::get_count(){
+    return count;
+}
+
+void Element::set_value(int x){
+    value = x;
+}
+
+void Element::increment(){
+    count++;
+}
+
+int Element::decrement(){
+    return count--;
 }

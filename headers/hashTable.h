@@ -1,0 +1,30 @@
+#ifndef HASHTABLE_H
+#define HASHTABLE_H
+
+#include <vector>
+
+using namespace std;
+
+class VEB;
+
+class HashTable{
+    
+    private:
+        int size = 1;
+        int veb_size;
+        int num_elements = 0;
+        vector<VEB*> vector_elements; 
+    
+    public:
+        HashTable(int u) : vector_elements(1, NULL){veb_size = u;}
+        int get_size();                 //OK
+        int get_num_elements();         //OK
+        int get_veb_size();
+        //int get_vector_elements(int);   //NÃO TESTADO
+        void insert(int);               //OK
+        //void tableDoubling();           //OK
+        //void remove(int);
+  
+};
+
+#endif
