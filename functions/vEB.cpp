@@ -36,7 +36,7 @@ HashTable* VEB::get_clusters(){
     return clusters;
 }
 
-//TEM QUE PASSAR O CONTADOR, POIS NO CASO ONDE O VALOR MIN, COM CONTADOR MAIOR QUE 1, É SUBSTITUIDO O CONTADOR DEVE SER ENVIADO JUNTO PARA O CLUSTER CORRETO
+//PRECISAMOS QUE O COUNT DO MAX SEJA ATUALIZADO APÓS INSERÇÕES?
 void VEB::insert(unsigned int x, int count){
     Element* element_x = new Element(x, count);
     if(min == NULL){
@@ -44,7 +44,22 @@ void VEB::insert(unsigned int x, int count){
         max = min;
     }
     //COLOCAR CONDIÇÃO DE CENÁRIO É IGUAL A 2
-
+    else if(size == 2){
+        unsigned int min_value = min->get_value();
+        unsigned int max_value = max->get_value();
+        unsigned int x_value = element_x->get_value();
+        if(min_value == max_value){
+            if(x_value == min_value){
+                min->increment();
+                max = min;
+            }
+            else if(x_value < min_value)    min = element_x;
+            else                            max = element_x;
+        }
+        else if(x_value == min_value)   min->increment();
+        else                            max->increment();
+    }
+    else if(x == min->get_value()) min->increment();
     //QUANDO O ELEMENTO FOR IGUAL SÓ INCREMENTA
     else{
         if(x < min->get_value()){
@@ -52,8 +67,10 @@ void VEB::insert(unsigned int x, int count){
             min = element_x;
             element_x = aux;
         }
-        if(x > max->get_value()) max = element_x;
         
+        if(x > max->get_value()) max = element_x;
+        else if(x == max->get_value()) max->increment();
+
         unsigned int i, c, w;
         w = log10(size)/log10(2);
         c = element_x->get_value() >> w/2;
