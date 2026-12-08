@@ -13,12 +13,13 @@ class LookupTables{
                 }
             }
         }
-        int hash(int, int);
+        int hash(unsigned int, int);
         int get_value(int, int);
 
 };
 
-int LookupTables::hash(int x, int m){
+int LookupTables::hash(unsigned int x, int m){
+    //cout << "ok hash\n";
     int h = 0;
     int caractere;
     for(int i = 0; i < 4; i++){

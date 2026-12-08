@@ -3,13 +3,13 @@
 
 class Element{
     private:
-        int value = -1;
-        int count = 0;
+        unsigned int value;
+        int count;
     public:
         Element(int, int);
-        int get_value();
+        unsigned int get_value();
         int get_count();
-        void set_value(int);
+        void set_value(unsigned int);
         void increment();
         int decrement(); 
 };

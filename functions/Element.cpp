@@ -5,7 +5,7 @@ Element::Element(int v, int c){
     count = c;
 }
 
-int Element::get_value(){
+unsigned int Element::get_value(){
     return value;
 }
 
@@ -13,7 +13,7 @@ int Element::get_count(){
     return count;
 }
 
-void Element::set_value(int x){
+void Element::set_value(unsigned int x){
     value = x;
 }
 

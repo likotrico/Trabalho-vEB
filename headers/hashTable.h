@@ -19,12 +19,19 @@ class HashTable{
         HashTable(int u) : vector_elements(1, NULL){veb_size = u;}
         int get_size();                 //OK
         int get_num_elements();         //OK
-        int get_veb_size();
-        //int get_vector_elements(int);   //NÃO TESTADO
-        void insert(int);               //OK
-        //void tableDoubling();           //OK
+        int get_veb_size();             //OK
+        VEB* get_vector_elements(int);  //OK
+        void insert(unsigned int, unsigned int, int);//OK
+        
+        bool search(int, int);          //OK
+        void tableDoubling();           //OK
+        void tableHalving();            //TESTAR
+        VEB* get_cluster(int);          //OK
+        void insertVEB(VEB*);           //OK
+        void removeVEB(VEB*);           //TESTAR
+
         //void remove(int);
-  
+
 };
 
 #endif
