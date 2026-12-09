@@ -1,4 +1,9 @@
 #include <cmath>
+#include <cstdint>
+#include <stdexcept>
+#include <vector>
+
+#include <iostream> //REMOVER DPS
 #include "../headers/vEB.h"
 #include "./hashTable.cpp"
 #include "./Element.cpp"
@@ -40,8 +45,8 @@ HashTable* VEB::get_clusters(){
 void VEB::insert(unsigned int x, int count){
     Element* element_x = new Element(x, count);
     if(min == NULL){
-        min = element_x;
-        max = min;
+        min = new Element(element_x->get_value(), element_x->get_count());
+        max = new Element(min->get_value(), min->get_count()); 
     }
     //COLOCAR CONDIÇÃO DE CENÁRIO É IGUAL A 2
     else if(size == 2){
@@ -53,27 +58,45 @@ void VEB::insert(unsigned int x, int count){
                 min->increment();
                 max = min;
             }
-            else if(x_value < min_value)    min = element_x;
-            else                            max = element_x;
+            else if(x_value < min_value){
+                min->set_value(element_x->get_value());
+                min->set_count(element_x->get_count());
+            }else{
+                max->set_value(element_x->get_value());
+                max->set_count(element_x->get_count());   
+            }
         }
         else if(x_value == min_value)   min->increment();
         else                            max->increment();
     }
-    else if(x == min->get_value()) min->increment();
+
     //QUANDO O ELEMENTO FOR IGUAL SÓ INCREMENTA
+    else if(x == min->get_value()) min->increment(); 
+    
     else{
         if(x < min->get_value()){
-            Element* aux = min;
-            min = element_x;
-            element_x = aux;
+            Element* aux = new Element(min->get_value(),min->get_count());
+
+            min->set_value(element_x->get_value());
+            min->set_count(element_x->get_count());
+
+            element_x->set_value(aux->get_value());
+            element_x->set_count(aux->get_count());
+
+            //EM CASO DE BUG COMENTE ESSAS DUAS LINHAS
+            delete aux;
+            aux = NULL;
         }
-        
-        if(x > max->get_value()) max = element_x;
+        if(x > max->get_value()){
+            max->set_value(element_x->get_value());
+            max->set_count(element_x->get_count());
+        }
         else if(x == max->get_value()) max->increment();
 
         unsigned int i, c, w;
         w = log10(size)/log10(2);
         c = element_x->get_value() >> w/2;
+
         //SE O SUMÁRIO NÃO EXISTE CRIAMOS ELE
         if(summary == NULL){
             VEB *new_summary = new VEB(sqrt(size), 0);
@@ -93,7 +116,6 @@ void VEB::insert(unsigned int x, int count){
             clusters->insertVEB(new_veb);
             
         }
-        
         i = element_x->get_value() & ((1 << w/2)-1);
         clusters->insert(c, i, element_x->get_count());
 
@@ -128,4 +150,82 @@ bool VEB::search(int x){
         }
     }
     
+}
+
+uint64_t comporBits(unsigned int c, unsigned int i, unsigned int k) {
+    
+    if (k == 32) {
+        return (static_cast<uint64_t>(c) << 32) | i;
+    }
+    uint64_t mask = (1ULL << k) - 1;
+
+    return (static_cast<uint64_t>(c) << k) | (i & mask);
+}
+
+Element* VEB::sucessor(unsigned int x){
+    unsigned int c, i, w;
+    w = log10(size)/log10(2);
+    c = x >> w/2;
+    i = x & ((1 << w/2)-1);
+    unsigned int min_value = get_min()->get_value();
+    Element* return_element = NULL;
+
+    if(x < min_value){
+        
+        return_element = new Element(0, 0);
+        return_element->set_value(min_value);
+        return_element->set_count(get_min()->get_count());
+        return return_element;
+        
+    }
+    if(summary != NULL){
+        if(summary->search(c)){
+            VEB* cluster = clusters->get_cluster(c);
+            if(i < cluster->get_max()->get_value()){
+                Element* aux = cluster->sucessor(i);
+                if(aux == NULL) return NULL;
+
+                return_element = new Element(0, 0);
+                return_element->set_value(comporBits(c, aux->get_value(), w/2)); //TOMAR CUIDADO PARA TER CTZ DE W/2
+                return_element->set_count(aux->get_count());
+                delete aux;
+                aux = NULL;
+                return return_element;
+            }
+            if(summary->sucessor(c) == NULL) return NULL;
+            unsigned int c_linha = summary->sucessor(c)->get_value();
+            
+            if(summary->search(c_linha)){
+                cluster = clusters->get_cluster(c_linha);
+                return_element = new Element(0, 0);
+                return_element->set_value(comporBits(c_linha, cluster->get_min()->get_value(), w/2));
+                return_element->set_count(cluster->get_min()->get_count());
+                return return_element;
+            }
+        }
+    }
+    return return_element;
+}
+
+void VEB::print(){
+    Element *a = new Element(get_min()->get_value(),get_min()->get_count());
+    Element *aux, *second_aux;
+    aux = a;
+    int i;
+    while(aux != NULL){
+        for(i = 0; i < aux->get_count(); i++){
+            cout << aux->get_value();
+            if(i < aux->get_count()-1)cout << ", ";
+        }
+        second_aux = sucessor(aux->get_value());
+        
+        delete aux;
+        aux = second_aux;
+        if(aux != NULL){
+            cout << ", ";
+        }
+    }
+    cout << "\n";
+    delete second_aux;
+    second_aux = NULL;
 }

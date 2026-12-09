@@ -30,6 +30,8 @@ class HashTable{
         void insertVEB(VEB*);           //OK
         void removeVEB(VEB*);           //TESTAR
 
+        
+
         //void remove(int);
 
 };

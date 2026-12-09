@@ -2,6 +2,8 @@
 #define VEB_H
 
 #include <cmath>
+#include <vector>
+#include <cstdint>
 
 #include "./hashTable.h"
 #include "./Element.h"
@@ -16,17 +18,22 @@ class VEB{
         HashTable* clusters = NULL;
 
     public:
-        VEB();
-        VEB(int, int);    
-        long long int get_size();
-        unsigned int get_c_value();
-        Element* get_min();
-        Element* get_max();
-        VEB* get_summary();        //PRECISA?
-        HashTable* get_clusters(); //PRECISA?
+        VEB();                                  //OK
+        VEB(int, int);                          //OK
+        long long int get_size();               //OK
+        unsigned int get_c_value();             //OK
+        Element* get_min();                     //OK 
+        Element* get_max();                     //OK
+        VEB* get_summary();                     //PRECISA?
+        HashTable* get_clusters();              //PRECISA?
 
-        void insert(unsigned int, int);     //TESTAR
-        bool search(int);                   //OK
+        void insert(unsigned int, int);         //OK
+        bool search(int);                       //OK
+
+        Element* sucessor(unsigned int);        //OK
+        void print();                           //OK
+        Element* predecessor(unsigned int);     //TESTAR
+
 };
 
 #endif

@@ -24,3 +24,7 @@ void Element::increment(){
 int Element::decrement(){
     return count--;
 }
+
+void Element::set_count(int x){
+    count = x;
+}

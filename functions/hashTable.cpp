@@ -125,7 +125,8 @@ VEB* HashTable::get_cluster(int c){
 }
 
 void HashTable::insert(unsigned int c, unsigned int i, int count){
-
+    //cout << "inserindo na hash\n";
+    //cout << "c: " << c << " i: " << i << "\n";
     int hash_num = lt.hash(c, size);
 
     if(vector_elements[hash_num] != NULL){
