@@ -43,6 +43,7 @@ HashTable* VEB::get_clusters(){
 
 //PRECISAMOS QUE O COUNT DO MAX SEJA ATUALIZADO APÓS INSERÇÕES?
 void VEB::insert(unsigned int x, int count){
+    cout << "inserindo na VEB: " << x << "\n";
     Element* element_x = new Element(x, count);
     if(min == NULL){
         min = new Element(element_x->get_value(), element_x->get_count());
@@ -76,6 +77,7 @@ void VEB::insert(unsigned int x, int count){
     
     else{
         if(x < min->get_value()){
+            cout << "entrou aqui\n";
             Element* aux = new Element(min->get_value(),min->get_count());
 
             min->set_value(element_x->get_value());

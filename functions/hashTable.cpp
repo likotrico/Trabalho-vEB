@@ -126,6 +126,7 @@ VEB* HashTable::get_cluster(int c){
 
 void HashTable::insert(unsigned int c, unsigned int i, int count){
     cout << "inserindo na hash\n";
+    cout << "veb_size: " << log10(veb_size)/log10(2) << "\n";
     cout << "c: " << c << " i: " << i << "\n";
     int hash_num = lt.hash(c, size);
 
@@ -138,10 +139,10 @@ void HashTable::insert(unsigned int c, unsigned int i, int count){
             int j = hash_num + 1;
             while(j != hash_num){
                 if(vector_elements[j] == NULL){
-                    //VEB *new_veb = new VEB(sqrt(veb_size), c);
-                    //vector_elements[j] = new_veb;
+                    VEB *new_veb = new VEB(sqrt(veb_size), c);
+                    vector_elements[j] = new_veb;
                     //INSERIR o i em vector_elements[j];
-                    //vector_elements[j]->insert(i, count);
+                    vector_elements[j]->insert(i, count);
                     cout << "como caiu aqui1?\n";
                     break;
                 }
