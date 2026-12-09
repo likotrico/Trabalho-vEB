@@ -125,8 +125,8 @@ VEB* HashTable::get_cluster(int c){
 }
 
 void HashTable::insert(unsigned int c, unsigned int i, int count){
-    //cout << "inserindo na hash\n";
-    //cout << "c: " << c << " i: " << i << "\n";
+    cout << "inserindo na hash\n";
+    cout << "c: " << c << " i: " << i << "\n";
     int hash_num = lt.hash(c, size);
 
     if(vector_elements[hash_num] != NULL){
@@ -141,7 +141,8 @@ void HashTable::insert(unsigned int c, unsigned int i, int count){
                     //VEB *new_veb = new VEB(sqrt(veb_size), c);
                     //vector_elements[j] = new_veb;
                     //INSERIR o i em vector_elements[j];
-                    cout << "como caiu aqui?\n";
+                    //vector_elements[j]->insert(i, count);
+                    cout << "como caiu aqui1?\n";
                     break;
                 }
                 if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
@@ -159,7 +160,7 @@ void HashTable::insert(unsigned int c, unsigned int i, int count){
         //VEB *new_veb = new VEB(sqrt(veb_size), c);
         //vector_elements[hash_num] = new_veb;
         //inserir i no new_veb
-        cout << "como caiu aqui?\n";
+        cout << "como caiu aqui2?\n";
     }
 
 }

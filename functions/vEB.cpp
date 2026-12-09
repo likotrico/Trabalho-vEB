@@ -50,6 +50,7 @@ void VEB::insert(unsigned int x, int count){
     }
     //COLOCAR CONDIÇÃO DE CENÁRIO É IGUAL A 2
     else if(size == 2){
+        //cout << "chegou no 2\n";
         unsigned int min_value = min->get_value();
         unsigned int max_value = max->get_value();
         unsigned int x_value = element_x->get_value();
@@ -154,24 +155,38 @@ bool VEB::search(int x){
 
 uint64_t comporBits(unsigned int c, unsigned int i, unsigned int k) {
     
-    if (k == 32) {
+    /*if (k == 32) {
         return (static_cast<uint64_t>(c) << 32) | i;
     }
     uint64_t mask = (1ULL << k) - 1;
 
-    return (static_cast<uint64_t>(c) << k) | (i & mask);
+    return (static_cast<uint64_t>(c) << k) | (i & mask);*/
+
+
 }
 
 Element* VEB::sucessor(unsigned int x){
     unsigned int c, i, w;
+    //cout << "x: " << x << "\n";
     w = log10(size)/log10(2);
     c = x >> w/2;
     i = x & ((1 << w/2)-1);
     unsigned int min_value = get_min()->get_value();
     Element* return_element = NULL;
+    //cout << "size: " << size << "\n";
+    if(size == 2){
+        //cout << "caso size = 2\n";
+        if(x == 0 && max->get_value() == 1){
+            return_element = new Element(0, 0);
+            return_element->set_value(1);
+            //cout << "entrou aaaah\n";
+            return_element->set_count(max->get_count());
+            return return_element;
+        } else return NULL;
+    }
 
     if(x < min_value){
-        
+        //cout << "caso x < min_value\n";
         return_element = new Element(0, 0);
         return_element->set_value(min_value);
         return_element->set_count(get_min()->get_count());
@@ -179,29 +194,53 @@ Element* VEB::sucessor(unsigned int x){
         
     }
     if(summary != NULL){
+        //cout << "chegou aqui\n";
+        //cout << "c: " << c << "\n";
         if(summary->search(c)){
+            //cout << "ok\n";
             VEB* cluster = clusters->get_cluster(c);
             if(i < cluster->get_max()->get_value()){
+                //cout << "i < max\n";
                 Element* aux = cluster->sucessor(i);
                 if(aux == NULL) return NULL;
 
                 return_element = new Element(0, 0);
-                return_element->set_value(comporBits(c, aux->get_value(), w/2)); //TOMAR CUIDADO PARA TER CTZ DE W/2
+                //x = c << w/2 | i;
+                
+                //return_element->set_value(comporBits(c, aux->get_value(), w/2)); //TOMAR CUIDADO PARA TER CTZ DE W/2
+                return_element->set_value((c << w/2) | aux->get_value());                
                 return_element->set_count(aux->get_count());
                 delete aux;
                 aux = NULL;
                 return return_element;
             }
-            if(summary->sucessor(c) == NULL) return NULL;
+            /*if(summary->sucessor(c) == NULL){;     return NULL;}
+            
             unsigned int c_linha = summary->sucessor(c)->get_value();
             
             if(summary->search(c_linha)){
+                cout << "c'\n";
                 cluster = clusters->get_cluster(c_linha);
                 return_element = new Element(0, 0);
-                return_element->set_value(comporBits(c_linha, cluster->get_min()->get_value(), w/2));
+                //return_element->set_value(comporBits(c_linha, cluster->get_min()->get_value(), w/2));
+                return_element->set_value((c_linha << w/2) | cluster->get_min()->get_value());
                 return_element->set_count(cluster->get_min()->get_count());
                 return return_element;
-            }
+            }*/
+        }
+        if(summary->sucessor(c) == NULL){return NULL;}
+            
+        unsigned int c_linha = summary->sucessor(c)->get_value();
+            
+        if(summary->search(c_linha)){
+            //cout << "c'\n";
+            VEB* cluster = clusters->get_cluster(c);
+            cluster = clusters->get_cluster(c_linha);
+            return_element = new Element(0, 0);
+            //return_element->set_value(comporBits(c_linha, cluster->get_min()->get_value(), w/2));
+            return_element->set_value((c_linha << w/2) | cluster->get_min()->get_value());
+            return_element->set_count(cluster->get_min()->get_count());
+            return return_element;
         }
     }
     return return_element;
@@ -228,4 +267,8 @@ void VEB::print(){
     cout << "\n";
     delete second_aux;
     second_aux = NULL;
+}
+
+Element* VEB::predecessor(unsigned int x){
+    return NULL;
 }
