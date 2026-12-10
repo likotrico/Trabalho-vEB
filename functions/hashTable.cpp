@@ -89,6 +89,7 @@ bool HashTable::search(int c, int i){
         }
         else{
             int j = hash_num + 1;
+            if(j >= size) j = 0;
             while(j != hash_num){
                 if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
                     return vector_elements[j]->search(i);
