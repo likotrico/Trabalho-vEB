@@ -8,6 +8,7 @@
 #include "./hashTable.cpp"
 #include "./Element.cpp"
 
+
 using namespace std;
 
 VEB::VEB(){}
@@ -43,7 +44,7 @@ HashTable* VEB::get_clusters(){
 
 //PRECISAMOS QUE O COUNT DO MAX SEJA ATUALIZADO APÓS INSERÇÕES?
 void VEB::insert(unsigned int x, int count){
-    cout << "inserindo na VEB: " << x << "\n";
+    //cout << "inserindo na VEB: " << x << "\n";
     Element* element_x = new Element(x, count);
     if(min == NULL){
         min = new Element(element_x->get_value(), element_x->get_count());
@@ -77,7 +78,7 @@ void VEB::insert(unsigned int x, int count){
     
     else{
         if(x < min->get_value()){
-            cout << "entrou aqui\n";
+            //cout << "entrou aqui\n";
             Element* aux = new Element(min->get_value(),min->get_count());
 
             min->set_value(element_x->get_value());
@@ -254,11 +255,16 @@ void VEB::print(){
     aux = a;
     int i;
     while(aux != NULL){
+        //cout << "ok\n";
         for(i = 0; i < aux->get_count(); i++){
             cout << aux->get_value();
             if(i < aux->get_count()-1)cout << ", ";
         }
+        //cout << "achando sucessor do " << aux->get_value();
         second_aux = sucessor(aux->get_value());
+        
+        /*if(second_aux != NULL) cout << "= " << second_aux->get_value() << "\n";
+        else cout << "= " << "NULL" << "\n";*/
         
         delete aux;
         aux = second_aux;
@@ -372,4 +378,112 @@ Element* VEB::predecessor(unsigned int x){
 
     return NULL;
 
+}
+
+/*void VEB::remove(unsigned int x, int num_to_remove){
+    return;
+}*/
+
+void VEB::remove(unsigned int x, int num_to_remove){
+    cout << "entrou aqui x: " << x << " count: " << num_to_remove << "\n";
+    if(!(search(x))) return;
+
+    //CASO 1: um elemento na estrutura
+    if(min != NULL && min->get_value() == max->get_value()){
+        cout << "min: " << min->get_value() << "\n";
+        cout << "caso 1\n";
+        min->decrement(num_to_remove);
+        max->decrement(num_to_remove);
+        if(min->get_count() == 0){
+            //delete min;
+            //delete max;
+            min = NULL;
+            max = NULL;
+        }
+        return;
+    }
+
+    cout << "passou 1 - ";
+
+    //CASO 2: tamanho 2 e dois elementos na estrutura
+    if(size == 2){
+        cout << "caso 2\n";
+        if(x == 0){
+            min->decrement(num_to_remove);
+            if(min->get_value() == 0){
+                min->set_value(1);
+                min->set_count(max->get_count());
+            }
+        }else{
+            max->decrement(num_to_remove);
+            if(max->get_value() == 0){
+                max->set_value(min->get_value());
+                max->set_count(min->get_count());
+            }
+        }
+        return;
+    }
+
+    cout << "passou 2 - ";
+
+    //CASO 3: removendo minimo: promovendo novo minimo
+    if(x == min->get_value()){
+        cout << "caso 3\n";
+        min->decrement(num_to_remove);
+        if(min->get_count() == 0){
+            Element *new_min = sucessor(x);
+            //remove(new_min->get_value(), new_min->get_count());
+            num_to_remove = new_min->get_count();
+            x = new_min->get_value(); 
+            min->set_value(new_min->get_value());
+            min->set_count(new_min->get_count());
+        }
+    }
+
+    cout << "passou 3 - ";
+
+    //CASO 4(caso 3.1): removendo x do seu cluester
+    unsigned int c, i, w;
+    w = log10(size)/log10(2);
+    c = x >> w/2;
+    i = x & ((1 << w/2)-1);
+    
+    cout << "passou 4 - ";
+
+    if(summary->search(c)){
+        VEB *cluester = clusters->get_cluster(c);
+        cluester->remove(i, num_to_remove);
+
+        //CASO 5: Se o cluester ficar vazio, tira o resumo
+        if(cluester->get_min() == NULL){
+            cout << "caso 5\n";
+            summary->remove(c, 1);
+            if(x == max->get_value()){
+                Element* num = summary->get_max();
+                if(num == NULL){
+                    max->set_value(min->get_value());
+                    max->set_count(min->get_count());
+                    
+                    //delete summary;
+                    //summary = NULL;
+                }else{
+                    VEB *C = clusters->get_cluster(num->get_value());
+                    max->set_value((num->get_value() << w/2) | C->get_max()->get_value());
+                    max->set_count(C->get_max()->get_count());
+                }
+            }
+            clusters->removeVEB(cluester);
+        }
+        //CASO 6: Cluster não ficou vazio, mas talvex x
+        else if(x == max->get_value()){ 
+            cout << "caso 6\n";
+            VEB *C = clusters->get_cluster(c);
+            max->set_value((c << w/2) | C->get_max()->get_value());
+            max->set_count(C->get_max()->get_count());
+        }
+    }
+
+    cout << "passou 5 e 6\n";
+
+    return ;
 }

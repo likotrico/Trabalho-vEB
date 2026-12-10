@@ -32,8 +32,11 @@ class VEB{
 
         Element* sucessor(unsigned int);        //OK
         void print();                           //OK
-        void callPredecessor(unsigned int); //TESTAR
-        Element* predecessor(unsigned int);     //TESTAR
+        void callPredecessor(unsigned int);     //OK
+        Element* predecessor(unsigned int);     //OK
+
+        void remove(unsigned int); 
+        void remove(unsigned int, int);              //TESTAR
 
 };
 

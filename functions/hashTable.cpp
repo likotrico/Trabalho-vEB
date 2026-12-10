@@ -125,9 +125,9 @@ VEB* HashTable::get_cluster(int c){
 }
 
 void HashTable::insert(unsigned int c, unsigned int i, int count){
-    cout << "inserindo na hash\n";
+    /*cout << "inserindo na hash\n";
     cout << "veb_size: " << log10(veb_size)/log10(2) << "\n";
-    cout << "c: " << c << " i: " << i << "\n";
+    cout << "c: " << c << " i: " << i << "\n";*/
     int hash_num = lt.hash(c, size);
 
     if(vector_elements[hash_num] != NULL){
@@ -143,7 +143,7 @@ void HashTable::insert(unsigned int c, unsigned int i, int count){
                     vector_elements[j] = new_veb;
                     //INSERIR o i em vector_elements[j];
                     vector_elements[j]->insert(i, count);
-                    cout << "como caiu aqui1?\n";
+                    //cout << "como caiu aqui1?\n";
                     break;
                 }
                 if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
@@ -215,6 +215,7 @@ void HashTable::removeVEB(VEB* veb){
             }
             else{
                 int j = hash_num + 1;
+                if(j >= size) j = 0; //PRECISO DESTA LINHA?
                 while(j != hash_num){
                     if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
                         //REMOVE VEB
@@ -229,8 +230,8 @@ void HashTable::removeVEB(VEB* veb){
             }
         }
         //VERIFICAR SE O LIMITE ESTÁ ABAIXO DE 25% PARA DIMINUIR
-        //if(num_elements < 0.25*size){
-        //    tableHalving();
-        //}
+        if(num_elements <= 0.25*size){
+            tableHalving();
+        }
     }
 }

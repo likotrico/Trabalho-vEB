@@ -21,8 +21,12 @@ void Element::increment(){
     count++;
 }
 
-int Element::decrement(){
-    return count--;
+void Element::decrement(){
+    count--;
+}
+
+void Element::decrement(int x){
+    count -= x;
 }
 
 void Element::set_count(int x){

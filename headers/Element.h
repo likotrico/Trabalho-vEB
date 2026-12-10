@@ -11,7 +11,8 @@ class Element{
         int get_count();                //OK
         void set_value(unsigned int);   //OK
         void increment();               //OK
-        int decrement();                //OK
+        void decrement();                //OK
+        void decrement(int);
         void set_count(int);   //TESTAR
 };
 
