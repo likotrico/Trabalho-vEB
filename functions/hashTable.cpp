@@ -181,12 +181,13 @@ void HashTable::insert(unsigned int c, unsigned int i, int count){
             }
         }
     }
-    //NÃO OCORRE ESTE CENÁRIO
+    //NÃO OCORRE ESTE CENÁRIO POR CONTA QUE VERIFICAMOS NO SUMÁRIO ANTERIORMENTE SE EXISTE
     else{
-        //VEB *new_veb = new VEB(sqrt(veb_size), c);
-        //vector_elements[hash_num] = new_veb;
+        VEB *new_veb = new VEB(sqrt(veb_size), c);
+        vector_elements[hash_num] = new_veb;
         //inserir i no new_veb
-        cout << "como caiu aqui2?\n";
+        vector_elements[hash_num]->insert(i, count);
+        //cout << "como caiu aqui2?\n";
     }
 
 }
@@ -235,7 +236,6 @@ void HashTable::removeVEB(VEB* veb){
 
         if(vector_elements[hash_num] != NULL){
             if(vector_elements[hash_num]->get_c_value() == c){
-                //REMOVE VEB
                 delete vector_elements[hash_num];
                 vector_elements[hash_num] = NULL;
                 num_elements--;
@@ -245,7 +245,6 @@ void HashTable::removeVEB(VEB* veb){
                 if(j >= size) j = 0;
                 while(j != hash_num){
                     if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
-                        //REMOVE VEB
                         delete vector_elements[j];
                         vector_elements[j] = NULL;
                         num_elements--;
@@ -254,6 +253,21 @@ void HashTable::removeVEB(VEB* veb){
                     j++;
                     if(j >= size) j = 0;
                 }
+            }
+        }
+        else{
+            int j = hash_num + 1;
+            if(j >= size) j = 0;
+            while(j != hash_num){
+                if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
+                    //REMOVE VEB
+                    delete vector_elements[j];
+                    vector_elements[j] = NULL;
+                    num_elements--;
+                    break;
+                }
+                j++;
+                if(j >= size) j = 0;
             }
         }
         //VERIFICAR SE O LIMITE ESTÁ ABAIXO DE 25% PARA DIMINUIR
