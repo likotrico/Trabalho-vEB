@@ -13,7 +13,7 @@ using namespace std;
 
 VEB::VEB(){}
 
-VEB::VEB(int u, int c){
+VEB::VEB(long long int u, unsigned int c){
     size = u;
     c_value = c;
 }
@@ -59,7 +59,9 @@ void VEB::insert(unsigned int x, int count){
         if(min_value == max_value){
             if(x_value == min_value){
                 min->increment();
-                max = min;
+                max->set_value(min_value);
+                max->set_count(min->get_count());
+                //max = min;
             }
             else if(x_value < min_value){
                 min->set_value(element_x->get_value());
@@ -131,7 +133,8 @@ void VEB::insert(unsigned int x, int count){
 
 }
 
-bool VEB::search(int x){
+bool VEB::search(unsigned int x){
+
     //verificar se min e max não são nulos
     if(min == NULL) return false;
     else{
@@ -408,13 +411,13 @@ void VEB::remove(unsigned int x, int num_to_remove){
         //cout << "caso 2\n";
         if(x == 0){
             min->decrement(num_to_remove);
-            if(min->get_value() == 0){
+            if(min->get_count() == 0){
                 min->set_value(1);
                 min->set_count(max->get_count());
             }
         }else{
             max->decrement(num_to_remove);
-            if(max->get_value() == 0){
+            if(max->get_count() == 0){
                 max->set_value(min->get_value());
                 max->set_count(min->get_count());
             }

@@ -87,7 +87,7 @@ bool HashTable::search(int c, int i){
         if(vector_elements[hash_num]->get_c_value() == c){
             return vector_elements[hash_num]->search(i);
         }
-        else{
+        /*else{
             int j = hash_num + 1;
             if(j >= size) j = 0;
             while(j != hash_num){
@@ -97,8 +97,19 @@ bool HashTable::search(int c, int i){
                 j++;
                 if(j >= size) j = 0;
             }
-        }
+        }*/
     }
+    //else{
+        int j = hash_num + 1;
+        if(j >= size) j = 0;
+        while(j != hash_num){
+            if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
+                return vector_elements[j]->search(i);
+            }
+            j++;
+            if(j >= size) j = 0;
+        }
+    //}
     //não é possível esse caso, mas pra não bugar colocar aqui
     return false;
     
@@ -110,7 +121,7 @@ VEB* HashTable::get_cluster(int c){
         if(vector_elements[hash_num]->get_c_value() == c){
             return vector_elements[hash_num];
         }
-        else{
+        /*else{
             int j = hash_num + 1;
             if(j >= size) j = 0;
             while(j != hash_num){
@@ -120,8 +131,19 @@ VEB* HashTable::get_cluster(int c){
                 j++;
                 if(j >= size) j = 0;
             }
-        }
+        }*/
     }
+    //else{
+        int j = hash_num + 1;
+        if(j >= size) j = 0;
+        while(j != hash_num){
+            if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
+                return vector_elements[j];
+            }
+            j++;
+            if(j >= size) j = 0;
+        }
+    //}
     //não é possível esse caso, mas pra não bugar colocar aqui
     return NULL;
 }
@@ -139,6 +161,7 @@ void HashTable::insert(unsigned int c, unsigned int i, int count){
         }
         else{
             int j = hash_num + 1;
+            if(j >= size) j = 0;
             while(j != hash_num){
                 if(vector_elements[j] == NULL){
                     VEB *new_veb = new VEB(sqrt(veb_size), c);
@@ -219,7 +242,7 @@ void HashTable::removeVEB(VEB* veb){
             }
             else{
                 int j = hash_num + 1;
-                if(j >= size) j = 0; //PRECISO DESTA LINHA?
+                if(j >= size) j = 0;
                 while(j != hash_num){
                     if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
                         //REMOVE VEB

@@ -6,7 +6,7 @@ class Element{
         unsigned int value;
         int count;
     public:
-        Element(int, int);              //OK
+        Element(unsigned int, int);              //OK
         unsigned int get_value();       //OK
         int get_count();                //OK
         void set_value(unsigned int);   //OK

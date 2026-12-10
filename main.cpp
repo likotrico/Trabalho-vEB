@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iomanip>
 #include "./functions/vEB.cpp"
 
 
@@ -8,9 +9,7 @@ int main() {
     cout << "Hello World\n";
     
     VEB v1;
-    v1.insert(0, 1);
-    //cout << v1.get_min()->get_value() << "\n";
-    //cout << v1.get_max()->get_value() << "\n";
+    /*v1.insert(0, 1);
     v1.insert(7, 1);
     v1.insert(7, 1);
     v1.insert(1527, 1);
@@ -27,42 +26,42 @@ int main() {
     v1.insert(8, 1);
     v1.insert(16, 1);
     v1.insert(16, 1);
-    //cout << v1.get_min()->get_value() << "\n";
-    //cout << v1.get_max()->get_value() << "\n";
 
-    //if(v1.get_clusters()->get_vector_elements(0) == NULL) cout << "puts\n";
-    //cout << v1.get_clusters()->get_vector_elements(1)->get_min()->get_count() << "\n";
-
-    //cout << v1.sucessor(2)->get_value() << "\n";
-
-    /*int num = 8;
-    if(v1.sucessor(num) != NULL) cout << v1.sucessor(num)->get_value()<< "\n";
-    else cout << "inf\n";*/
-
-    //cout << v1.get_max()->get_value() << "\n";
-    
     v1.print();
-
-    //v1.callPredecessor(0);
-    //if(v1.search(1527)) cout << "aaaaaaaaaaaaaaaaaaaaaaaaaaaahhhhhhhhh\n";
     
     v1.remove(1527, 1);
     v1.remove(16, 1);
     v1.remove(7, 1);
     v1.remove(0, 1);
     v1.remove(3, 1);
+
+    v1.print();*/
+
+    //----------------------------------------------------------------
+
+    v1.insert(1, 1);
+    v1.insert(3000000000, 1);
+    v1.insert(4000000000, 1);
     
 
-    /*if(v1.search(1527)) cout << "aaaaaaaaaaaaaaaaaaaaaaaaaaaahhhhhhhhh\n";
-    else cout << "nnnnnnnnnnnnnnnnnnnnnnnnnnnnn\n";*/
+    v1.remove(3000000000, 1);
     
+    /*cout << "v1.sucessor(1)\n";
+    std::cout << std::fixed << std::setprecision(10) << v1.sucessor(1)->get_value() << std::endl;
+    cout << v1.search(3000000000) << "\n";*/
 
-    /*Element *a = v1.sucessor(7);
-    if(a != NULL) cout << a->get_value() << "\n";
-    else cout <<":????????\n";*/
+    /*v1.insert(25, 1);
+    v1.insert(8, 1);
+    v1.insert(15, 1);
+    v1.insert(237, 1);
+    v1.insert(178, 1);
+    v1.insert(56, 1);
+    v1.insert(142, 1);
+    v1.remove(15, 1);
 
-    
-    v1.print();
+    cout << "search(142)\n";
+    cout << v1.search(142) << "\n";*/
+
 
     return 0;
 }

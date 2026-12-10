@@ -1,6 +1,6 @@
 #include "../headers/Element.h"
 
-Element::Element(int v, int c){
+Element::Element(unsigned int v, int c){
     value = v;
     count = c;
 }
