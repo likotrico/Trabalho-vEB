@@ -13,17 +13,18 @@ int main() {
     v1.insert(1527, 1);
     v1.insert(7, 1);
     v1.insert(1, 1);
-    /*v1.insert(2, 1);
+    v1.insert(2, 1);
     v1.insert(3, 1);
     v1.insert(4, 1);
+    v1.insert(6516, 1);
     v1.insert(5, 1);
-    v1.insert(5, 1);
-    v1.insert(5, 1);
+    v1.insert(1654, 1);
     v1.insert(6, 1);
+    v1.insert(7, 1);
     v1.insert(7, 1);
     v1.insert(8, 1);
     v1.insert(16, 1);
-    v1.insert(16, 1);*/
+    v1.insert(16, 1);
     //cout << v1.get_min()->get_value() << "\n";
     //cout << v1.get_max()->get_value() << "\n";
 
