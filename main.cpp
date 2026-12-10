@@ -44,5 +44,7 @@ int main() {
     
     v1.print();
 
+    v1.callPredecessor(0);
+
     return 0;
 }

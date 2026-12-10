@@ -155,17 +155,17 @@ bool VEB::search(int x){
     
 }
 
-uint64_t comporBits(unsigned int c, unsigned int i, unsigned int k) {
+/*uint64_t comporBits(unsigned int c, unsigned int i, unsigned int k) {
     
-    /*if (k == 32) {
+    if (k == 32) {
         return (static_cast<uint64_t>(c) << 32) | i;
     }
     uint64_t mask = (1ULL << k) - 1;
 
-    return (static_cast<uint64_t>(c) << k) | (i & mask);*/
+    return (static_cast<uint64_t>(c) << k) | (i & mask);
 
 
-}
+}*/
 
 Element* VEB::sucessor(unsigned int x){
     unsigned int c, i, w;
@@ -271,6 +271,105 @@ void VEB::print(){
     second_aux = NULL;
 }
 
+void VEB::callPredecessor(unsigned int x){
+    Element *e = predecessor(x);
+
+    if(e != NULL) cout << e->get_value() << "\n";
+    else cout << "-inf\n";
+
+    delete e;
+    e = NULL;
+}
+
 Element* VEB::predecessor(unsigned int x){
+    Element *return_element;
+
+    //CASO 1
+    if(size == 2){
+        //cout << "caso 1\n";
+        if(x == 1 && min != NULL && min->get_value() == 0){
+            return_element = new Element(0,0);
+            //element_x->set_count(min->get_count()); ISSO É DE FATO NECESSÁRIO? NÃO PRECISAMOS DO CONTADOR DE UM PREDECESSOR
+            return return_element;
+        }
+        return NULL;
+    }
+
+    //cout << "chegou aqui 1\n";
+
+    //CASO 2
+    if(max != NULL && x > max->get_value()){
+        //cout << "caso 2\n";
+        return_element = new Element(0,0);  
+        return_element->set_value(max->get_value());
+        return_element->set_count(max->get_count()); //PRECISAMOS DESSA LINHA?
+        return return_element;
+    }
+
+    //cout << "chegou aqui 2\n";
+
+    unsigned int c, i, w;
+    w = log10(size)/log10(2);
+    c = x >> w/2;
+    i = x & ((1 << w/2)-1);
+
+    //cout << "c: " << c << " i: " << i << " w: " << w << "\n";
+
+    //CASO 3
+    if(summary != NULL){
+        if(summary->search(c)){
+            
+            VEB *C = clusters->get_cluster(c);
+    
+            if(C->get_min() != NULL && i > C->get_min()->get_value()){
+                //cout << "caso 3\n";
+                Element *p = C->predecessor(i);
+    
+                if(p != NULL){
+                    return_element = new Element(0,0);
+                    return_element->set_value((c << w/2) | p->get_value()); 
+
+                    delete p;
+                    p = NULL;
+
+                    return return_element;
+                }
+                else return NULL;
+            }
+        }
+    }
+
+    //cout << "chegou aqui 3\n";
+
+    //CASO 4
+    if(summary != NULL){
+        //cout << "caso 4\n";
+        Element *hp = summary->predecessor(c);
+        if(hp != NULL){
+            VEB *C = clusters->get_cluster(hp->get_value());
+
+            return_element = new Element(0,0);
+            return_element->set_value((hp->get_value() << w/2) | C->get_max()->get_value());
+            
+            delete hp;
+            hp = NULL;
+
+            return return_element;
+        }
+    }
+
+    //cout << "chegou aqui 4\n";
+
+    //CASO 5
+    if(min != NULL && x > min->get_value()){
+        //cout << "caso 5\n";
+        return_element = new Element(0,0);
+        return_element->set_value(min->get_value());
+        return return_element;
+    }
+    
+    //cout << "chegou aqui 5\n";
+
     return NULL;
+
 }
