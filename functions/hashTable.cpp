@@ -183,10 +183,10 @@ void HashTable::insert(unsigned int c, unsigned int i, int count){
     }
     //NÃO OCORRE ESTE CENÁRIO POR CONTA QUE VERIFICAMOS NO SUMÁRIO ANTERIORMENTE SE EXISTE
     else{
-        VEB *new_veb = new VEB(sqrt(veb_size), c);
+        get_cluster(c)->insert(i, count);
+        /*VEB *new_veb = new VEB(sqrt(veb_size), c);
         vector_elements[hash_num] = new_veb;
-        //inserir i no new_veb
-        vector_elements[hash_num]->insert(i, count);
+        vector_elements[hash_num]->insert(i, count);*/
         //cout << "como caiu aqui2?\n";
     }
 

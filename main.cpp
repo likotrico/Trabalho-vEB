@@ -39,7 +39,7 @@ int main() {
 
     //----------------------------------------------------------------
 
-    v1.insert(1, 1);
+    /*v1.insert(1, 1);
     v1.insert(3000000000, 1);
     v1.insert(4000000000, 1);
     
@@ -48,23 +48,20 @@ int main() {
     
     cout << "v1.sucessor(1)\n";
     std::cout << std::fixed << std::setprecision(10) << v1.sucessor(1)->get_value() << std::endl;
-    cout << v1.search(3000000000) << "\n";
+    cout << v1.search(3000000000) << "\n";*/
 
-    /*v1.insert(2246730807,1);
-    v1.insert(4211192114, 1);
-    v1.insert(3646490855, 1);
-    v1.insert(4185611020, 1);
-    v1.insert(60, 1);
-    v1.insert(31, 1);
-    v1.remove(4211192114, 1);
-    v1.remove(60, 1);
-    v1.insert(1399539584, 1);
-    v1.insert(1772717410, 1);
-    v1.insert(62, 1);
-    
+    v1.insert(24,1);
+    v1.insert(254, 1);
+    v1.insert(14, 1);
+    v1.insert(22, 1);
+    v1.insert(16, 1);
+    v1.insert(225, 1);
+    v1.insert(75, 1);
+    v1.remove(254, 1);
+    v1.insert(20, 1);
 
-    cout << "search(2246730807)\n";
-    cout << v1.search(2246730807) << "\n";*/
+    cout << "search(24)\n";
+    cout << v1.search(24) << "\n";
 
 
 
