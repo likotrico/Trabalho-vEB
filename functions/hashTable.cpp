@@ -111,6 +111,7 @@ VEB* HashTable::get_cluster(int c){
         }
         else{
             int j = hash_num + 1;
+            if(j >= size) j = 0;
             while(j != hash_num){
                 if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
                     return vector_elements[j];
@@ -176,6 +177,7 @@ void HashTable::insertVEB(VEB* veb){
     if(vector_elements[hash_num] != NULL){
         
         int j = hash_num + 1;
+        if(j >= size) j = 0;
         while(j != hash_num){ //SEMPRE VAI ENCONTRAR UM ESPAÇO VAZIO POR CONTA DO TABLE DOUBLING
             if(vector_elements[j] == NULL){
                 //INSERIR VEB em vector_elements[j];
@@ -202,6 +204,7 @@ void HashTable::insertVEB(VEB* veb){
 
 
 void HashTable::removeVEB(VEB* veb){
+    //cout << "removendo um VEB\n";
     if(veb != NULL){
         long long int c = veb->get_c_value();
         int hash_num = lt.hash(c, size);
@@ -231,7 +234,9 @@ void HashTable::removeVEB(VEB* veb){
         }
         //VERIFICAR SE O LIMITE ESTÁ ABAIXO DE 25% PARA DIMINUIR
         if(num_elements <= 0.25*size){
+            //cout << "entrou no having\n";
             tableHalving();
         }
+        //cout << "removerVEB concluido\n";
     }
 }
