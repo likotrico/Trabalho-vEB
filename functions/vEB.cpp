@@ -3,7 +3,7 @@
 #include <stdexcept>
 #include <vector>
 
-#include <iostream> //REMOVER DPS
+#include <iostream>
 #include "../headers/vEB.h"
 #include "./hashTable.cpp"
 #include "./Element.cpp"
@@ -48,7 +48,6 @@ void VEB::set_clusters(HashTable* table){
 
 //PRECISAMOS QUE O COUNT DO MAX SEJA ATUALIZADO APÓS INSERÇÕES?
 void VEB::insert(unsigned int x, int count){
-    //cout << "inserindo na VEB: " << x << "\n";
     Element* element_x = new Element(x, count);
     if(min == NULL){
         min = new Element(element_x->get_value(), element_x->get_count());
@@ -59,7 +58,6 @@ void VEB::insert(unsigned int x, int count){
     }
     //COLOCAR CONDIÇÃO DE CENÁRIO É IGUAL A 2
     else if(size == 2){
-        //cout << "chegou no 2\n";
         unsigned int min_value = min->get_value();
         unsigned int max_value = max->get_value();
         unsigned int x_value = element_x->get_value();
@@ -68,7 +66,6 @@ void VEB::insert(unsigned int x, int count){
                 min->increment();
                 max->set_value(min_value);
                 max->set_count(min->get_count());
-                //max = min;
             }
             else if(x_value < min_value){
                 min->set_value(element_x->get_value());
@@ -95,7 +92,6 @@ void VEB::insert(unsigned int x, int count){
     
     else{
         if(x < min->get_value()){
-            //cout << "entrou aqui\n";
             Element* aux = new Element(min->get_value(),min->get_count());
 
             min->set_value(element_x->get_value());
@@ -135,8 +131,8 @@ void VEB::insert(unsigned int x, int count){
                 clusters = new_hash;
             }
             clusters->insertVEB(new_veb);
-            
         }
+
         i = element_x->get_value() & ((1 << w/2)-1);
         clusters->insert(c, i, element_x->get_count());
 
@@ -147,7 +143,6 @@ void VEB::insert(unsigned int x, int count){
 }
 
 bool VEB::search(unsigned int x){
-
     //verificar se min e max não são nulos
     if(min == NULL) return false;
     else{
@@ -172,21 +167,8 @@ bool VEB::search(unsigned int x){
     
 }
 
-/*uint64_t comporBits(unsigned int c, unsigned int i, unsigned int k) {
-    
-    if (k == 32) {
-        return (static_cast<uint64_t>(c) << 32) | i;
-    }
-    uint64_t mask = (1ULL << k) - 1;
-
-    return (static_cast<uint64_t>(c) << k) | (i & mask);
-
-
-}*/
-
 Element* VEB::sucessor(unsigned int x){
     unsigned int c, i, w;
-    //cout << "x: " << x << "\n";
     w = log10(size)/log10(2);
     c = x >> w/2;
     i = x & ((1 << w/2)-1);
@@ -194,20 +176,16 @@ Element* VEB::sucessor(unsigned int x){
     if(min == NULL) return NULL;
     unsigned int min_value = get_min()->get_value();
     Element* return_element = NULL;
-    //cout << "size: " << size << "\n";
     if(size == 2){
-        //cout << "caso size = 2\n";
         if(x == 0 && max->get_value() == 1){
             return_element = new Element(0, 0);
             return_element->set_value(1);
-            //cout << "entrou aaaah\n";
             return_element->set_count(max->get_count());
             return return_element;
         } else return NULL;
     }
 
     if(x < min_value){
-        //cout << "caso x < min_value\n";
         return_element = new Element(0, 0);
         return_element->set_value(min_value);
         return_element->set_count(get_min()->get_count());
@@ -215,20 +193,14 @@ Element* VEB::sucessor(unsigned int x){
         
     }
     if(summary != NULL){
-        //cout << "chegou aqui\n";
-        //cout << "c: " << c << "\n";
-        if(summary->search(c)){
-            //cout << "ok\n";
-            VEB* cluster = clusters->get_cluster(c);
+        //if(summary->search(c)){
+        VEB* cluster = clusters->get_cluster(c);
+        if(cluster != NULL){
             if(i < cluster->get_max()->get_value()){
-                //cout << "i < max\n";
                 Element* aux = cluster->sucessor(i);
                 if(aux == NULL) return NULL;
 
                 return_element = new Element(0, 0);
-                //x = c << w/2 | i;
-                
-                //return_element->set_value(comporBits(c, aux->get_value(), w/2)); //TOMAR CUIDADO PARA TER CTZ DE W/2
                 return_element->set_value((c << w/2) | aux->get_value());                
                 return_element->set_count(aux->get_count());
                 delete aux;
@@ -245,12 +217,11 @@ Element* VEB::sucessor(unsigned int x){
             
         unsigned int c_linha = aux->get_value();
             
-        if(summary->search(c_linha)){
-            //cout << "c'\n";
-            VEB* cluster = clusters->get_cluster(c);
-            cluster = clusters->get_cluster(c_linha);
+        //if(summary->search(c_linha)){
+        //VEB* cluster = clusters->get_cluster(c);
+        cluster = clusters->get_cluster(c_linha);
+        if(cluster != NULL){
             return_element = new Element(0, 0);
-            //return_element->set_value(comporBits(c_linha, cluster->get_min()->get_value(), w/2));
             return_element->set_value((c_linha << w/2) | cluster->get_min()->get_value());
             return_element->set_count(cluster->get_min()->get_count());
 
@@ -264,7 +235,6 @@ Element* VEB::sucessor(unsigned int x){
         aux = NULL;
 
     }
-
     return return_element;
 }
 
@@ -274,16 +244,11 @@ void VEB::print(){
     aux = a;
     int i;
     while(aux != NULL){
-        //cout << "ok\n";
         for(i = 0; i < aux->get_count(); i++){
             cout << aux->get_value();
             if(i < aux->get_count()-1)cout << ", ";
         }
-        //cout << "achando sucessor do " << aux->get_value();
         second_aux = sucessor(aux->get_value());
-        
-        /*if(second_aux != NULL) cout << "= " << second_aux->get_value() << "\n";
-        else cout << "= " << "NULL" << "\n";*/
         
         delete aux;
         aux = second_aux;
@@ -310,43 +275,34 @@ Element* VEB::predecessor(unsigned int x){
 
     //CASO 1
     if(size == 2){
-        //cout << "caso 1\n";
         if(x == 1 && min != NULL && min->get_value() == 0){
             return_element = new Element(0,0);
-            //element_x->set_count(min->get_count()); ISSO É DE FATO NECESSÁRIO? NÃO PRECISAMOS DO CONTADOR DE UM PREDECESSOR
             return return_element;
         }
         return NULL;
     }
 
-    //cout << "chegou aqui 1\n";
-
     //CASO 2
     if(max != NULL && x > max->get_value()){
-        //cout << "caso 2\n";
         return_element = new Element(0,0);  
         return_element->set_value(max->get_value());
-        return_element->set_count(max->get_count()); //PRECISAMOS DESSA LINHA?
+        return_element->set_count(max->get_count());
         return return_element;
     }
-
-    //cout << "chegou aqui 2\n";
 
     unsigned int c, i, w;
     w = log10(size)/log10(2);
     c = x >> w/2;
     i = x & ((1 << w/2)-1);
 
-    //cout << "c: " << c << " i: " << i << " w: " << w << "\n";
-
     //CASO 3
     if(summary != NULL){
-        if(summary->search(c)){
+        //if(summary->search(c)){
             
-            VEB *C = clusters->get_cluster(c);
-    
+        VEB *C = clusters->get_cluster(c);
+        if(C != NULL){
+
             if(C->get_min() != NULL && i > C->get_min()->get_value()){
-                //cout << "caso 3\n";
                 Element *p = C->predecessor(i);
     
                 if(p != NULL){
@@ -363,11 +319,8 @@ Element* VEB::predecessor(unsigned int x){
         }
     }
 
-    //cout << "chegou aqui 3\n";
-
     //CASO 4
     if(summary != NULL){
-        //cout << "caso 4\n";
         Element *hp = summary->predecessor(c);
         if(hp != NULL){
             VEB *C = clusters->get_cluster(hp->get_value());
@@ -382,34 +335,22 @@ Element* VEB::predecessor(unsigned int x){
         }
     }
 
-    //cout << "chegou aqui 4\n";
-
     //CASO 5
     if(min != NULL && x > min->get_value()){
-        //cout << "caso 5\n";
         return_element = new Element(0,0);
         return_element->set_value(min->get_value());
         return return_element;
     }
-    
-    //cout << "chegou aqui 5\n";
 
     return NULL;
 
 }
 
-void VEB::destroy(){
-
-}
-
 void VEB::remove(unsigned int x, int num_to_remove){
-    //cout << "entrou aqui x: " << x << " count: " << num_to_remove << "\n";
     if(!(search(x))) return;
 
     //CASO 1: um elemento na estrutura
     if(min != NULL && min->get_value() == max->get_value()){
-        //cout << "min: " << min->get_value() << "\n";
-        //cout << "caso 1\n";
         min->decrement(num_to_remove);
         max->decrement(num_to_remove);
         if(min->get_count() == 0){
@@ -421,11 +362,8 @@ void VEB::remove(unsigned int x, int num_to_remove){
         return;
     }
 
-    //cout << "passou 1 - ";
-
     //CASO 2: tamanho 2 e dois elementos na estrutura
     if(size == 2){
-        //cout << "caso 2\n";
         if(x == 0){
             min->decrement(num_to_remove);
             if(min->get_count() == 0){
@@ -442,11 +380,8 @@ void VEB::remove(unsigned int x, int num_to_remove){
         return;
     }
 
-    // << "passou 2 - ";
-
     //CASO 3: removendo minimo: promovendo novo minimo
     if(x == min->get_value()){
-        //cout << "caso 3\n";
         min->decrement(num_to_remove);
         if(min->get_count() == 0){
             Element *new_min = sucessor(x);
@@ -460,27 +395,22 @@ void VEB::remove(unsigned int x, int num_to_remove){
         }
     }
 
-    //cout << "passou 3 - ";
-
     //CASO 4(caso 3.1): removendo x do seu cluester
     unsigned int c, i, w;
     w = log10(size)/log10(2);
     c = x >> w/2;
     i = x & ((1 << w/2)-1);
-    
-    //cout << "passou 4 - ";
 
-    if(summary->search(c)){
-        VEB *cluester = clusters->get_cluster(c);
-        cluester->remove(i, num_to_remove);
+    //if(summary->search(c)){
+    VEB *cluester = clusters->get_cluster(c);
+
+    if(cluester != NULL){
+    cluester->remove(i, num_to_remove);
 
         //CASO 5: Se o cluester ficar vazio, tira o resumo
         if(cluester->get_min() == NULL){
-            //cout << "caso 5\n";
             summary->remove(c, 1);
-            //cout << "após remover: " << c << " do sumario com " << min->get_value() <<  " min do VEB" <<"\n";
             if(x == max->get_value()){
-                //cout << "entrou aqui gemini\n";
                 Element* num = summary->get_max();
                 if(num == NULL){
                     max->set_value(min->get_value());
@@ -497,20 +427,15 @@ void VEB::remove(unsigned int x, int num_to_remove){
                     max->set_count(C->get_max()->get_count());
                 }
             }
-            /*if(cluester == NULL) cout << "mds do ceu\n";
-            cout << "removendo cluester de c: " << cluester->get_c_value() << " da hashtable\n";*/
             clusters->removeVEB(cluester);
         }
         //CASO 6: Cluster não ficou vazio, mas talvex x
         else if(x == max->get_value()){ 
-            //cout << "caso 6\n";
             VEB *C = clusters->get_cluster(c);
             max->set_value((c << w/2) | C->get_max()->get_value());
             max->set_count(C->get_max()->get_count());
         }
     }
-
-    //cout << "passou 5 e 6\n";
 
     return ;
 }

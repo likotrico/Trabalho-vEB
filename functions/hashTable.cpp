@@ -196,6 +196,8 @@ void HashTable::removeVEB(VEB* veb){
                 if(j >= size) j = 0;
                 while(j != hash_num){
                     if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
+                        delete vector_elements[j]->get_clusters();
+                        vector_elements[j]->set_clusters(NULL);
                         delete vector_elements[j];
                         vector_elements[j] = NULL;
                         num_elements--;
@@ -211,7 +213,8 @@ void HashTable::removeVEB(VEB* veb){
             if(j >= size) j = 0;
             while(j != hash_num){
                 if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
-                    //REMOVE VEB
+                    delete vector_elements[j]->get_clusters();
+                    vector_elements[j]->set_clusters(NULL);
                     delete vector_elements[j];
                     vector_elements[j] = NULL;
                     num_elements--;
