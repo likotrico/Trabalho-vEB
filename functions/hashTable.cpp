@@ -80,37 +80,22 @@ int HashTable::get_veb_size(){
 }
 
 bool HashTable::search(int c, int i){
-    //int w = log10(veb_size)/log10(2);
     int hash_num = lt.hash(c, size);
 
     if(vector_elements[hash_num] != NULL){
         if(vector_elements[hash_num]->get_c_value() == c){
             return vector_elements[hash_num]->search(i);
         }
-        /*else{
-            int j = hash_num + 1;
-            if(j >= size) j = 0;
-            while(j != hash_num){
-                if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
-                    return vector_elements[j]->search(i);
-                }
-                j++;
-                if(j >= size) j = 0;
-            }
-        }*/
     }
-    //else{
-        int j = hash_num + 1;
-        if(j >= size) j = 0;
-        while(j != hash_num){
-            if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
-                return vector_elements[j]->search(i);
-            }
-            j++;
-            if(j >= size) j = 0;
+    int j = hash_num + 1;
+    if(j >= size) j = 0;
+    while(j != hash_num){
+        if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
+            return vector_elements[j]->search(i);
         }
-    //}
-    //não é possível esse caso, mas pra não bugar colocar aqui
+        j++;
+        if(j >= size) j = 0;
+    }
     return false;
     
 }

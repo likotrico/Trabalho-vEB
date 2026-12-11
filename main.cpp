@@ -38,5 +38,10 @@ int main(void) {
         }
     }
 
+    if(v1.get_clusters() != NULL){
+        delete v1.get_clusters();
+        v1.set_clusters(NULL);
+    }
+
     return 0;
 }
