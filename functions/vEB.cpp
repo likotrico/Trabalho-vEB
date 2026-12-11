@@ -1,12 +1,10 @@
 #include <cmath>
 #include <stdexcept>
 #include <vector>
-
 #include <iostream>
 #include "../headers/vEB.h"
 #include "./hashTable.cpp"
 #include "./Element.cpp"
-
 
 using namespace std;
 
@@ -391,7 +389,7 @@ void VEB::remove(unsigned int x, int num_to_remove){
 
             delete new_min;
             new_min = NULL;
-        }
+        }else return;
     }
 
     //CASO 4(caso 3.1): removendo x do seu cluester
