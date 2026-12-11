@@ -49,6 +49,9 @@ void VEB::insert(unsigned int x, int count){
     if(min == NULL){
         min = new Element(element_x->get_value(), element_x->get_count());
         max = new Element(min->get_value(), min->get_count()); 
+
+        delete element_x;
+        element_x = NULL;
     }
     //COLOCAR CONDIÇÃO DE CENÁRIO É IGUAL A 2
     else if(size == 2){
@@ -73,10 +76,18 @@ void VEB::insert(unsigned int x, int count){
         }
         else if(x_value == min_value)   min->increment();
         else                            max->increment();
+
+        delete element_x;
+        element_x = NULL;
     }
 
     //QUANDO O ELEMENTO FOR IGUAL SÓ INCREMENTA
-    else if(x == min->get_value()) min->increment(); 
+    else if(x == min->get_value()){
+        min->increment();
+
+        delete element_x;
+        element_x = NULL;
+    } 
     
     else{
         if(x < min->get_value()){
@@ -220,23 +231,15 @@ Element* VEB::sucessor(unsigned int x){
                 aux = NULL;
                 return return_element;
             }
-            /*if(summary->sucessor(c) == NULL){;     return NULL;}
-            
-            unsigned int c_linha = summary->sucessor(c)->get_value();
-            
-            if(summary->search(c_linha)){
-                cout << "c'\n";
-                cluster = clusters->get_cluster(c_linha);
-                return_element = new Element(0, 0);
-                //return_element->set_value(comporBits(c_linha, cluster->get_min()->get_value(), w/2));
-                return_element->set_value((c_linha << w/2) | cluster->get_min()->get_value());
-                return_element->set_count(cluster->get_min()->get_count());
-                return return_element;
-            }*/
         }
-        if(summary->sucessor(c) == NULL){return NULL;}
+        Element *aux = summary->sucessor(c);
+        if(aux == NULL){
+            delete aux;
+            aux = NULL;
+            return NULL;
+        }
             
-        unsigned int c_linha = summary->sucessor(c)->get_value();
+        unsigned int c_linha = aux->get_value();
             
         if(summary->search(c_linha)){
             //cout << "c'\n";
@@ -246,9 +249,18 @@ Element* VEB::sucessor(unsigned int x){
             //return_element->set_value(comporBits(c_linha, cluster->get_min()->get_value(), w/2));
             return_element->set_value((c_linha << w/2) | cluster->get_min()->get_value());
             return_element->set_count(cluster->get_min()->get_count());
+
+            delete aux;
+            aux = NULL;
+
             return return_element;
         }
+
+        delete aux;
+        aux = NULL;
+
     }
+
     return return_element;
 }
 
@@ -382,9 +394,9 @@ Element* VEB::predecessor(unsigned int x){
 
 }
 
-/*void VEB::remove(unsigned int x, int num_to_remove){
-    return;
-}*/
+void VEB::destroy(){
+
+}
 
 void VEB::remove(unsigned int x, int num_to_remove){
     //cout << "entrou aqui x: " << x << " count: " << num_to_remove << "\n";

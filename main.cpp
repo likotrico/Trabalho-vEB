@@ -22,7 +22,7 @@ int main(void) {
 
             cout << func << " " << val << "\n";
             Element *e = v1.sucessor(val);
-            if(e != NULL) cout << v1.sucessor(val)->get_value() << "\n";
+            if(e != NULL) cout << e->get_value() << "\n";
             else cout << "inf\n";
 
             delete e;
@@ -34,6 +34,7 @@ int main(void) {
         }else if(func == "IMP"){
             cout << func << "\n";
             if(v1.get_min() != NULL) v1.print();
+            else cout << "\n";
         }
     }
 

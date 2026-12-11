@@ -19,7 +19,7 @@ class VEB{
 
     public:
         VEB();                                  //OK
-        VEB(long long int, unsigned int);                          //OK
+        VEB(long long int, unsigned int);       //OK
         long long int get_size();               //OK
         unsigned int get_c_value();             //OK
         Element* get_min();                     //OK 
@@ -28,15 +28,15 @@ class VEB{
         HashTable* get_clusters();              //PRECISA?
 
         void insert(unsigned int, int);         //OK
-        bool search(unsigned int);                       //OK
+        bool search(unsigned int);              //OK
 
         Element* sucessor(unsigned int);        //OK
         void print();                           //OK
         void callPredecessor(unsigned int);     //OK
         Element* predecessor(unsigned int);     //OK
 
-        void remove(unsigned int); 
-        void remove(unsigned int, int);              //TESTAR
+        void remove(unsigned int, int);
+        void destroy();         
 
 };
 
