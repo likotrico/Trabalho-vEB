@@ -26,13 +26,10 @@ class HashTable{
         bool search(int, int);          //OK
         void tableDoubling();           //OK
         void tableHalving();            //TESTAR
+        int find_slot(unsigned int);    //TESTAR
         VEB* get_cluster(int);          //OK
         void insertVEB(VEB*);           //OK
         void removeVEB(VEB*);           //TESTAR
-
-        
-
-        //void remove(int);
 
 };
 

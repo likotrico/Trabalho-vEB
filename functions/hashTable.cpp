@@ -4,12 +4,7 @@
 #include "../headers/vEB.h"
 #include "../headers/hashTable.h"
 
-
 using namespace std;
-
-/*HashTable::HashTable(int u){
-    veb_size = u;
-}*/
 
 int HashTable::get_size(){
     return size;
@@ -24,7 +19,6 @@ VEB* HashTable::get_vector_elements(int num){
     return NULL;
 }
 
-//ADAPTAR ESTÁ FUNÇÃO PARA PEGAR O C DOS VEB PARA INSERIR NO TABLEDOUBLING
 void HashTable::tableDoubling(){
     std::vector<VEB*> newVector(2*size, NULL);
     int hash_num, j;
@@ -80,45 +74,26 @@ int HashTable::get_veb_size(){
 }
 
 bool HashTable::search(int c, int i){
-    int hash_num = lt.hash(c, size);
+    int pos = find_slot(c);
+    if(pos == -1) return false;
+    return vector_elements[pos]->search(i);
+}
 
-    if(vector_elements[hash_num] != NULL){
-        if(vector_elements[hash_num]->get_c_value() == c){
-            return vector_elements[hash_num]->search(i);
-        }
-    }
-    int j = hash_num + 1;
-    if(j >= size) j = 0;
-    while(j != hash_num){
-        if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
-            return vector_elements[j]->search(i);
-        }
+int HashTable::find_slot(unsigned int c){
+    int j = lt.hash(c, size);
+    for(int i = 0; i < size; i++){
+        if(vector_elements[j] == NULL) return -1;
+        if(vector_elements[j]->get_c_value() == c) return j;
         j++;
         if(j >= size) j = 0;
     }
-    return false;
-    
+    return -1;
 }
 
 VEB* HashTable::get_cluster(int c){
-    int hash_num = lt.hash(c, size);
-    if(vector_elements[hash_num] != NULL){
-        if(vector_elements[hash_num]->get_c_value() == c){
-            return vector_elements[hash_num];
-        }
-    }
-
-    int j = hash_num + 1;
-    if(j >= size) j = 0;
-    while(j != hash_num){
-        if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
-            return vector_elements[j];
-        }
-        j++;
-        if(j >= size) j = 0;
-    }
-    
-    return NULL;
+    int i = find_slot(c);
+    if(i == -1) return NULL;
+    return vector_elements[i];
 }
 
 void HashTable::insert(unsigned int c, unsigned int i, int count){
@@ -127,8 +102,6 @@ void HashTable::insert(unsigned int c, unsigned int i, int count){
 
 
 void HashTable::insertVEB(VEB* veb){
-
-    //SERIA BOM VERIFICAR SE veb != NULL só pq sim
     unsigned int c = veb->get_c_value();
     int hash_num = lt.hash(c, size);
     
@@ -136,9 +109,8 @@ void HashTable::insertVEB(VEB* veb){
         
         int j = hash_num + 1;
         if(j >= size) j = 0;
-        while(j != hash_num){ //SEMPRE VAI ENCONTRAR UM ESPAÇO VAZIO POR CONTA DO TABLE DOUBLING
+        while(j != hash_num){
             if(vector_elements[j] == NULL){
-                //INSERIR VEB em vector_elements[j];
                 vector_elements[j] = veb;
                 break;
             }
@@ -147,13 +119,11 @@ void HashTable::insertVEB(VEB* veb){
         }
     }
     else{
-        //INSERIR VEB EM vector_elements[hash_num]
         vector_elements[hash_num] = veb;
     }
 
     num_elements++;
 
-    //verificar se passou dos 75% para table doubling
     if(num_elements >= 0.75*size){
         tableDoubling();
     }
@@ -161,58 +131,36 @@ void HashTable::insertVEB(VEB* veb){
 }
 
 void HashTable::removeVEB(VEB* veb){
-    //cout << "removendo um VEB\n";
-    if(veb != NULL){
-        long long int c = veb->get_c_value();
-        int hash_num = lt.hash(c, size);
+    if(veb == NULL) return;
 
-        if(vector_elements[hash_num] != NULL){
-            if(vector_elements[hash_num]->get_c_value() == c){
-                //LIMPANDO O QUE ESTÁ DENTRO DO VAN ENDEBOAS
-                delete vector_elements[hash_num]->get_clusters();
-                vector_elements[hash_num]->set_clusters(NULL);
-                delete vector_elements[hash_num];
-                vector_elements[hash_num] = NULL;
-                num_elements--;
-            }
-            else{
-                int j = hash_num + 1;
-                if(j >= size) j = 0;
-                while(j != hash_num){
-                    if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
-                        delete vector_elements[j]->get_clusters();
-                        vector_elements[j]->set_clusters(NULL);
-                        delete vector_elements[j];
-                        vector_elements[j] = NULL;
-                        num_elements--;
-                        break;
-                    }
-                    j++;
-                    if(j >= size) j = 0;
-                }
-            }
+    int i = find_slot(veb->get_c_value());
+    if(i == -1) return;
+
+    delete vector_elements[i]->get_clusters();
+    vector_elements[i]->set_clusters(NULL);
+    delete vector_elements[i];
+    vector_elements[i] = NULL;
+    num_elements--;
+
+    int j, k;
+    bool sinal;
+    j = i;
+    while(true){
+        j++;
+        if(j >= size) j = 0;
+        if(vector_elements[j] == NULL) break;
+        k = lt.hash(vector_elements[j]->get_c_value(), size);
+        if(i <= j) sinal = (i < k && k <= j);
+        else sinal = (i < k || k <= j);
+
+        if(!sinal){
+            vector_elements[i] = vector_elements[j];
+            vector_elements[j] = NULL;
+            i = j;
         }
-        else{
-            int j = hash_num + 1;
-            if(j >= size) j = 0;
-            while(j != hash_num){
-                if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
-                    delete vector_elements[j]->get_clusters();
-                    vector_elements[j]->set_clusters(NULL);
-                    delete vector_elements[j];
-                    vector_elements[j] = NULL;
-                    num_elements--;
-                    break;
-                }
-                j++;
-                if(j >= size) j = 0;
-            }
-        }
-        //VERIFICAR SE O LIMITE ESTÁ ABAIXO DE 25% PARA DIMINUIR
-        if(num_elements <= 0.25*size){
-            //cout << "entrou no having\n";
-            tableHalving();
-        }
-        //cout << "removerVEB concluido\n";
+    }
+
+    if(num_elements <= 0.25*size){
+        tableHalving();
     }
 }
