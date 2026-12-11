@@ -346,7 +346,7 @@ Element* VEB::predecessor(unsigned int x){
 
 //FUNÇÃO QUE REMOVE UMA QUANTIDADE NUM_TO_REMOVE DO ELEMENTO DE VALOR X NO VAN ENDE BOAS
 void VEB::remove(unsigned int x, int num_to_remove){
-    if(!(search(x))) return;
+    if(size == pow(2, 32) && !(search(x))) return;
 
     //CASO 1: um elemento na estrutura
     if(min != NULL && min->get_value() == max->get_value()){
