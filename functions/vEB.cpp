@@ -128,9 +128,7 @@ void VEB::insert(unsigned int x, int count){
         //EM CASO DE BUG COMENTE ESSAS DUAS LINHAS
         delete element_x;
         element_x = NULL;
-            
     }
-
 }
 
 bool VEB::search(unsigned int x){
@@ -177,6 +175,8 @@ Element* VEB::sucessor(unsigned int x){
     w = log10(size)/log10(2);
     c = x >> w/2;
     i = x & ((1 << w/2)-1);
+
+    if(min == NULL) return NULL;
     unsigned int min_value = get_min()->get_value();
     Element* return_element = NULL;
     //cout << "size: " << size << "\n";
@@ -285,7 +285,6 @@ void VEB::callPredecessor(unsigned int x){
 
     if(e != NULL) cout << e->get_value() << "\n";
     else cout << "-inf\n";
-
     delete e;
     e = NULL;
 }

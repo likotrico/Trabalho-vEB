@@ -121,74 +121,23 @@ VEB* HashTable::get_cluster(int c){
         if(vector_elements[hash_num]->get_c_value() == c){
             return vector_elements[hash_num];
         }
-        /*else{
-            int j = hash_num + 1;
-            if(j >= size) j = 0;
-            while(j != hash_num){
-                if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
-                    return vector_elements[j];
-                }
-                j++;
-                if(j >= size) j = 0;
-            }
-        }*/
     }
-    //else{
-        int j = hash_num + 1;
-        if(j >= size) j = 0;
-        while(j != hash_num){
-            if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
-                return vector_elements[j];
-            }
-            j++;
-            if(j >= size) j = 0;
+
+    int j = hash_num + 1;
+    if(j >= size) j = 0;
+    while(j != hash_num){
+        if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
+            return vector_elements[j];
         }
-    //}
-    //não é possível esse caso, mas pra não bugar colocar aqui
+        j++;
+        if(j >= size) j = 0;
+    }
+    
     return NULL;
 }
 
 void HashTable::insert(unsigned int c, unsigned int i, int count){
     get_cluster(c)->insert(i, count);
-    /*cout << "inserindo na hash\n";
-    cout << "veb_size: " << log10(veb_size)/log10(2) << "\n";
-    cout << "c: " << c << " i: " << i << "\n";*/
-    /*int hash_num = lt.hash(c, size);
-
-    if(vector_elements[hash_num] != NULL){
-        if(vector_elements[hash_num]->get_c_value() == c){
-            //FUNÇÃO CHAMAR INSERIR NO VEB do i;
-            vector_elements[hash_num]->insert(i, count);
-        }
-        else{
-            int j = hash_num + 1;
-            if(j >= size) j = 0;
-            while(j != hash_num){
-                if(vector_elements[j] == NULL){
-                    VEB *new_veb = new VEB(sqrt(veb_size), c);
-                    vector_elements[j] = new_veb;
-                    //INSERIR o i em vector_elements[j];
-                    vector_elements[j]->insert(i, count);
-                    //cout << "como caiu aqui1?\n";
-                    break;
-                }
-                if(vector_elements[j] != NULL && vector_elements[j]->get_c_value() == c){
-                    //INSERIR o i em vector_elements[j];
-                    vector_elements[j]->insert(i, count);
-                    break;
-                }
-                j++;
-                if(j >= size) j = 0;
-            }
-        }
-    }
-    //NÃO OCORRE ESTE CENÁRIO POR CONTA QUE VERIFICAMOS NO SUMÁRIO ANTERIORMENTE SE EXISTE
-    else{
-        get_cluster(c)->insert(i, count);
-
-        //cout << "como caiu aqui2?\n";
-    }*/
-
 }
 
 
