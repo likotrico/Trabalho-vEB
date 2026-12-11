@@ -160,7 +160,6 @@ void HashTable::insertVEB(VEB* veb){
     
 }
 
-
 void HashTable::removeVEB(VEB* veb){
     //cout << "removendo um VEB\n";
     if(veb != NULL){
