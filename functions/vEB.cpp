@@ -1,5 +1,4 @@
 #include <cmath>
-#include <cstdint>
 #include <stdexcept>
 #include <vector>
 
@@ -46,7 +45,7 @@ void VEB::set_clusters(HashTable* table){
     clusters = table;
 }
 
-//PRECISAMOS QUE O COUNT DO MAX SEJA ATUALIZADO APÓS INSERÇÕES?
+//FUNÇÃO QUE INSERE O ELEMENTO DE VALOR X E CONTADOR COUNT NO VAN ENDE BOAS
 void VEB::insert(unsigned int x, int count){
     Element* element_x = new Element(x, count);
     if(min == NULL){
@@ -136,14 +135,13 @@ void VEB::insert(unsigned int x, int count){
         i = element_x->get_value() & ((1 << w/2)-1);
         clusters->insert(c, i, element_x->get_count());
 
-        //EM CASO DE BUG COMENTE ESSAS DUAS LINHAS
         delete element_x;
         element_x = NULL;
     }
 }
 
+//FUNÇÃO QUE PROCURA O ELEMENTO DE VALOR X NO VAN ENDE BOAS
 bool VEB::search(unsigned int x){
-    //verificar se min e max não são nulos
     if(min == NULL) return false;
     else{
         if(x == min->get_value() || x == max->get_value()) return true;
@@ -167,6 +165,7 @@ bool VEB::search(unsigned int x){
     
 }
 
+//FUNÇÃO QUE PROCURA O SUCESSOR DE X NO VAN ENDE BOAS
 Element* VEB::sucessor(unsigned int x){
     unsigned int c, i, w;
     w = log10(size)/log10(2);
@@ -193,7 +192,6 @@ Element* VEB::sucessor(unsigned int x){
         
     }
     if(summary != NULL){
-        //if(summary->search(c)){
         VEB* cluster = clusters->get_cluster(c);
         if(cluster != NULL){
             if(i < cluster->get_max()->get_value()){
@@ -216,10 +214,8 @@ Element* VEB::sucessor(unsigned int x){
         }
             
         unsigned int c_linha = aux->get_value();
-            
-        //if(summary->search(c_linha)){
-        //VEB* cluster = clusters->get_cluster(c);
         cluster = clusters->get_cluster(c_linha);
+
         if(cluster != NULL){
             return_element = new Element(0, 0);
             return_element->set_value((c_linha << w/2) | cluster->get_min()->get_value());
@@ -238,6 +234,7 @@ Element* VEB::sucessor(unsigned int x){
     return return_element;
 }
 
+//FUNÇÃO QUE IMPRIME OS ELEMENTOS PRESENTES NO VAN ENDE BOAS
 void VEB::print(){
     Element *a = new Element(get_min()->get_value(),get_min()->get_count());
     Element *aux, *second_aux;
@@ -261,6 +258,7 @@ void VEB::print(){
     second_aux = NULL;
 }
 
+//FUNÇÃO QUE IMPRIME O PREDECESSOR DE UM ELEMENTO DE VALOR X NO VAN ENDE BOAS
 void VEB::callPredecessor(unsigned int x){
     Element *e = predecessor(x);
 
@@ -270,6 +268,7 @@ void VEB::callPredecessor(unsigned int x){
     e = NULL;
 }
 
+//FUNÇÃO QUE PROCURA O PREDECESSOR DE X NO VAN ENDE BOAS
 Element* VEB::predecessor(unsigned int x){
     Element *return_element;
 
@@ -297,7 +296,6 @@ Element* VEB::predecessor(unsigned int x){
 
     //CASO 3
     if(summary != NULL){
-        //if(summary->search(c)){
             
         VEB *C = clusters->get_cluster(c);
         if(C != NULL){
@@ -346,6 +344,7 @@ Element* VEB::predecessor(unsigned int x){
 
 }
 
+//FUNÇÃO QUE REMOVE UMA QUANTIDADE NUM_TO_REMOVE DO ELEMENTO DE VALOR X NO VAN ENDE BOAS
 void VEB::remove(unsigned int x, int num_to_remove){
     if(!(search(x))) return;
 
@@ -401,7 +400,6 @@ void VEB::remove(unsigned int x, int num_to_remove){
     c = x >> w/2;
     i = x & ((1 << w/2)-1);
 
-    //if(summary->search(c)){
     VEB *cluester = clusters->get_cluster(c);
 
     if(cluester != NULL){

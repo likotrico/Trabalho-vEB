@@ -17,19 +17,19 @@ class HashTable{
     
     public:
         HashTable(int u) : vector_elements(1, NULL){veb_size = u;}
-        int get_size();                 //OK
-        int get_num_elements();         //OK
-        int get_veb_size();             //OK
-        VEB* get_vector_elements(int);  //OK
-        void insert(unsigned int, unsigned int, int);//OK
+        int get_size();                 
+        int get_num_elements();         
+        int get_veb_size();             
+        VEB* get_vector_elements(int);  
+        void insert(unsigned int, unsigned int, int);
         
-        bool search(int, int);          //OK
-        void tableDoubling();           //OK
-        void tableHalving();            //TESTAR
-        int find_slot(unsigned int);    //TESTAR
-        VEB* get_cluster(int);          //OK
-        void insertVEB(VEB*);           //OK
-        void removeVEB(VEB*);           //TESTAR
+        bool search(int, int);          
+        void tableDoubling();           
+        void tableHalving();            
+        int find_slot(unsigned int);    
+        VEB* get_cluster(int);          
+        void insertVEB(VEB*);           
+        void removeVEB(VEB*);           
 
 };
 

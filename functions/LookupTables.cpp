@@ -1,5 +1,6 @@
 #include <cstdlib>
 
+//CLASSE QUE CRIA AS LOOKUPTABLES PARA CALCULAR A HASH
 class LookupTables{
 
     private:
@@ -14,12 +15,10 @@ class LookupTables{
             }
         }
         int hash(unsigned int, int);
-        int get_value(int, int);
-
 };
 
+//FUNÇÃO QUE CALCULA A HASH DA ENTRADA 
 int LookupTables::hash(unsigned int x, int m){
-    //cout << "ok hash\n";
     int h = 0;
     int caractere;
     for(int i = 0; i < 4; i++){
@@ -29,8 +28,4 @@ int LookupTables::hash(unsigned int x, int m){
     return h%m;
 }
 
-int LookupTables::get_value(int i, int j){
-    return tables[i][j];
-}
-
-LookupTables lt;
+LookupTables lt; //CRIANDO A LOOKUPTABLE PARA AS HASHTABLES DOS VAN ENDE BOAS

@@ -6,14 +6,14 @@ class Element{
         unsigned int value;
         int count;
     public:
-        Element(unsigned int, int);              //OK
-        unsigned int get_value();       //OK
-        int get_count();                //OK
-        void set_value(unsigned int);   //OK
-        void increment();               //OK
-        void decrement();                //OK
+        Element(unsigned int, int);
+        unsigned int get_value();       
+        int get_count();                
+        void set_value(unsigned int);   
+        void increment();               
+        void decrement();                
         void decrement(int);
-        void set_count(int);   //TESTAR
+        void set_count(int);   
 };
 
 #endif

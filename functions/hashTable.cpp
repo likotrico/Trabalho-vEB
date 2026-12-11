@@ -19,6 +19,7 @@ VEB* HashTable::get_vector_elements(int num){
     return NULL;
 }
 
+//FUNÇÃO QUE FAZ O TABLEDOUBLING
 void HashTable::tableDoubling(){
     std::vector<VEB*> newVector(2*size, NULL);
     int hash_num, j;
@@ -44,6 +45,7 @@ void HashTable::tableDoubling(){
     vector_elements = std::move(newVector);
 }
 
+//FUNÇÃO QUE FAZ O TABLEHALING
 void HashTable::tableHalving(){
     std::vector<VEB*> newVector(size/2, NULL);
     int hash_num, j;
@@ -73,12 +75,14 @@ int HashTable::get_veb_size(){
     return veb_size;
 }
 
+//FUNÇÃO QUE PROCURA O VALOR I NO CLUSTER C
 bool HashTable::search(int c, int i){
     int pos = find_slot(c);
     if(pos == -1) return false;
     return vector_elements[pos]->search(i);
 }
 
+//FUNÇÃO QUE TRATA A LINEARIDADE DA HASHTABLE
 int HashTable::find_slot(unsigned int c){
     int j = lt.hash(c, size);
     for(int i = 0; i < size; i++){
@@ -90,17 +94,19 @@ int HashTable::find_slot(unsigned int c){
     return -1;
 }
 
+//FUNÇÃO RETORNA O VAN ENDE BOAS QUE POSSUI C
 VEB* HashTable::get_cluster(int c){
     int i = find_slot(c);
     if(i == -1) return NULL;
     return vector_elements[i];
 }
 
+//FUNÇÃO QUE INSERE O VALOR I COM CONTADOR COUNT NO VAN ENDE BOAS QUE VALOR C
 void HashTable::insert(unsigned int c, unsigned int i, int count){
     get_cluster(c)->insert(i, count);
 }
 
-
+//FUNÇÃO INSERE UM VAN ENDE BOAS NA HASHTABLE
 void HashTable::insertVEB(VEB* veb){
     unsigned int c = veb->get_c_value();
     int hash_num = lt.hash(c, size);
@@ -130,6 +136,7 @@ void HashTable::insertVEB(VEB* veb){
     
 }
 
+//FUNÇÃO QUE REMOVE O VAN ENDE BOAS DA HASHTABLE
 void HashTable::removeVEB(VEB* veb){
     if(veb == NULL) return;
 
