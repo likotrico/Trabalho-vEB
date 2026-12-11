@@ -42,6 +42,10 @@ HashTable* VEB::get_clusters(){
     return clusters;
 }
 
+void VEB::set_clusters(HashTable* table){
+    clusters = table;
+}
+
 //PRECISAMOS QUE O COUNT DO MAX SEJA ATUALIZADO APÓS INSERÇÕES?
 void VEB::insert(unsigned int x, int count){
     //cout << "inserindo na VEB: " << x << "\n";
@@ -409,6 +413,8 @@ void VEB::remove(unsigned int x, int num_to_remove){
         min->decrement(num_to_remove);
         max->decrement(num_to_remove);
         if(min->get_count() == 0){
+            delete min;
+            delete max;
             min = NULL;
             max = NULL;
         }
@@ -448,6 +454,9 @@ void VEB::remove(unsigned int x, int num_to_remove){
             x = new_min->get_value(); 
             min->set_value(new_min->get_value());
             min->set_count(new_min->get_count());
+
+            delete new_min;
+            new_min = NULL;
         }
     }
 
@@ -477,6 +486,9 @@ void VEB::remove(unsigned int x, int num_to_remove){
                     max->set_value(min->get_value());
                     max->set_count(min->get_count());
                     
+                    delete summary->get_clusters();
+                    summary->set_clusters(NULL);
+
                     delete summary;
                     summary = NULL;
                 }else{

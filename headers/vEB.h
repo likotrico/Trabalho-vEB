@@ -26,6 +26,7 @@ class VEB{
         Element* get_max();                     //OK
         VEB* get_summary();                     //PRECISA?
         HashTable* get_clusters();              //PRECISA?
+        void set_clusters(HashTable*);
 
         void insert(unsigned int, int);         //OK
         bool search(unsigned int);              //OK

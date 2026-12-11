@@ -184,6 +184,9 @@ void HashTable::removeVEB(VEB* veb){
 
         if(vector_elements[hash_num] != NULL){
             if(vector_elements[hash_num]->get_c_value() == c){
+                //LIMPANDO O QUE ESTÁ DENTRO DO VAN ENDEBOAS
+                delete vector_elements[hash_num]->get_clusters();
+                vector_elements[hash_num]->set_clusters(NULL);
                 delete vector_elements[hash_num];
                 vector_elements[hash_num] = NULL;
                 num_elements--;
