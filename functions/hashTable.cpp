@@ -149,10 +149,11 @@ VEB* HashTable::get_cluster(int c){
 }
 
 void HashTable::insert(unsigned int c, unsigned int i, int count){
+    get_cluster(c)->insert(i, count);
     /*cout << "inserindo na hash\n";
     cout << "veb_size: " << log10(veb_size)/log10(2) << "\n";
     cout << "c: " << c << " i: " << i << "\n";*/
-    int hash_num = lt.hash(c, size);
+    /*int hash_num = lt.hash(c, size);
 
     if(vector_elements[hash_num] != NULL){
         if(vector_elements[hash_num]->get_c_value() == c){
@@ -184,11 +185,9 @@ void HashTable::insert(unsigned int c, unsigned int i, int count){
     //NÃO OCORRE ESTE CENÁRIO POR CONTA QUE VERIFICAMOS NO SUMÁRIO ANTERIORMENTE SE EXISTE
     else{
         get_cluster(c)->insert(i, count);
-        /*VEB *new_veb = new VEB(sqrt(veb_size), c);
-        vector_elements[hash_num] = new_veb;
-        vector_elements[hash_num]->insert(i, count);*/
+
         //cout << "como caiu aqui2?\n";
-    }
+    }*/
 
 }
 
